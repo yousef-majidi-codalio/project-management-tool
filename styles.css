@@ -1,0 +1,82 @@
+@import "tailwindcss";
+/* Design tokens mapped to CSS variables for global theming */
+:root {
+  /* Brand colors (dark mode default) */
+  --color-primary: #1E3A8A; /* indigo-900 */
+  --color-primary-light: #2563EB; /* blue-600 */
+  --color-secondary: #0F766E; /* teal-700 */
+  --color-secondary-light: #14B8A6; /* teal-500 */
+  --color-accent: #92400E; /* amber-700 */
+  --color-accent-light: #F59E0B; /* amber-500 */
+
+  /* Neutrals */
+  --color-background: #0F172A; /* slate-900 */
+  --color-surface: #1F2937; /* gray-800 */
+  --color-text: #F8FAFC; /* slate-50 */
+  --color-border: #334155; /* slate-700 */
+  --color-ring: #CBD5E1; /* slate-300 */
+
+  /* Shadows */
+  --shadow-color: 30, 58, 138; /* rgb of primary base */
+
+  /* Gradients (generate from assigned brand colors) */
+  --gradient-primary-accent: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-primary-secondary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+/* Light theme overrides */
+:root[data-theme='light'] {
+  --color-background: #F8FAFC; /* slate-50 */
+  --color-surface: #FFFFFF; /* white */
+  --color-text: #111827; /* gray-900 */
+  --color-border: #E5E7EB; /* gray-200 */
+  --color-ring: #CBD5E1; /* slate-300 */
+}
+
+/* Global element resets and base styles */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+  border-radius: 4px;
+}
+
+/* Utility helpers that may be reused */
+.shadow-primary {
+  box-shadow: 0 10px 20px rgba(var(--shadow-color), 0.25);
+}
+
+.glass-surface {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/***** Component tokens *****/
+/**** Inputs ****/
+.input-focus-primary:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
